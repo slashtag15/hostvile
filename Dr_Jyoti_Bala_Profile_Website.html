@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Jyoti Bala — Dentist & Public Health Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory: #FBF4EC;
+    --ivory-deep: #F3E8DA;
+    --plum: #5B1F3A;
+    --plum-deep: #3D1327;
+    --clay: #B5542F;
+    --gold: #C79A3E;
+    --ink: #2B2320;
+    --ink-soft: #6E5F58;
+    --line: rgba(91,31,58,0.14);
+    --white: #FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--plum-deep);
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  img{display:block;max-width:100%;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,244,236,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .brand{font-family:'Fraunces',serif;font-weight:600;font-size:19px;color:var(--plum-deep);}
+  .navlinks{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  .navlinks a{
+    font-size:14px;font-weight:500;text-decoration:none;color:var(--ink-soft);
+    transition:color .2s ease;
+  }
+  .navlinks a:hover{color:var(--clay);}
+  .nav-cta{
+    background:var(--plum-deep);color:var(--ivory);
+    padding:9px 18px;border-radius:100px;font-size:13.5px;font-weight:600;
+    text-decoration:none;transition:transform .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--clay);transform:translateY(-1px);}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:76px 0 96px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(600px 400px at 85% -10%, rgba(199,154,62,0.16), transparent 60%),
+      radial-gradient(500px 380px at -5% 30%, rgba(91,31,58,0.09), transparent 60%);
+    pointer-events:none;
+  }
+  .hero .wrap{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--clay); margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--clay);display:inline-block;}
+  .hero h1{
+    font-size:clamp(38px,5vw,58px);
+    line-height:1.04;
+    margin:0 0 6px;
+  }
+  .hero h1 span{color:var(--clay);font-style:italic;}
+  .credentials{
+    font-size:14.5px;color:var(--ink-soft);font-weight:500;
+    margin:14px 0 22px;
+    display:flex;flex-wrap:wrap;gap:8px 14px;
+  }
+  .credentials b{color:var(--plum-deep);}
+  .hero p.lede{
+    font-size:17px;line-height:1.65;color:var(--ink-soft);max-width:52ch;margin:0 0 30px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--plum-deep);color:var(--ivory);
+    padding:13px 26px;border-radius:100px;text-decoration:none;
+    font-weight:600;font-size:14.5px;
+    transition:transform .2s ease, background .2s ease;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary:hover{background:var(--clay);transform:translateY(-2px);}
+  .btn-ghost{
+    border:1.5px solid var(--line);color:var(--plum-deep);
+    padding:13px 26px;border-radius:100px;text-decoration:none;
+    font-weight:600;font-size:14.5px;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--clay);background:rgba(181,84,47,0.06);}
+
+  .portrait-wrap{position:relative;justify-self:center;}
+  .portrait-frame{
+    width:290px;
+    aspect-ratio:253/338;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 24px 60px -18px rgba(61,19,39,0.45);
+    position:relative;
+    border:6px solid var(--white);
+  }
+  .portrait-frame img{width:100%;height:100%;object-fit:cover;}
+  .portrait-tag{
+    position:absolute; bottom:-18px; left:50%; transform:translateX(-50%);
+    background:var(--white); border-radius:12px;
+    padding:10px 18px; box-shadow:0 12px 30px -10px rgba(61,19,39,0.28);
+    font-size:12.5px; font-weight:600; color:var(--plum-deep);
+    white-space:nowrap;
+    display:flex;align-items:center;gap:8px;
+  }
+  .portrait-tag .dot{width:7px;height:7px;border-radius:50%;background:#3C9A5F;display:inline-block;}
+  .ring{
+    position:absolute; z-index:-1; border-radius:50%;
+    border:1.5px dashed var(--gold); opacity:.55;
+  }
+  .ring-1{width:340px;height:340px;top:-24px;left:50%;transform:translateX(-50%);}
+
+  section{padding:88px 0;border-top:1px solid var(--line);}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head .eyebrow{margin-bottom:12px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 12px;}
+  .section-head p{color:var(--ink-soft);font-size:16px;line-height:1.6;margin:0;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .about-grid p{font-size:16.5px;line-height:1.75;color:var(--ink-soft);margin:0 0 16px;}
+  .stat-list{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .stat{
+    background:var(--white);border:1px solid var(--line);border-radius:14px;
+    padding:22px 20px;
+  }
+  .stat .num{font-family:'Fraunces',serif;font-size:32px;color:var(--clay);display:block;}
+  .stat .label{font-size:13px;color:var(--ink-soft);font-weight:500;}
+
+  /* TIMELINE */
+  .timeline{position:relative;margin-top:8px;}
+  .timeline::before{
+    content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1.5px;
+    background:linear-gradient(var(--gold), var(--line));
+  }
+  .tl-item{position:relative;padding-left:42px;margin-bottom:38px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:0;top:4px;width:19px;height:19px;border-radius:50%;
+    background:var(--white);border:3px solid var(--clay);
+  }
+  .tl-item.current::before{background:var(--clay);}
+  .tl-date{font-size:12.5px;font-weight:600;color:var(--clay);text-transform:uppercase;letter-spacing:.04em;}
+  .tl-role{font-family:'Fraunces',serif;font-size:20px;color:var(--plum-deep);margin:4px 0 4px;font-weight:600;}
+  .tl-place{font-size:14.5px;color:var(--ink-soft);font-weight:500;}
+  .tl-badge{
+    display:inline-block;margin-left:10px;font-size:11px;font-weight:700;
+    color:var(--white);background:#3C9A5F;padding:3px 9px;border-radius:100px;
+    text-transform:uppercase;letter-spacing:.04em;vertical-align:middle;
+  }
+
+  /* EXPERTISE GRID */
+  .expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .exp-card{
+    background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 24px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .exp-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(61,19,39,0.3);}
+  .exp-card .icon{
+    width:42px;height:42px;border-radius:11px;background:var(--ivory-deep);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+    font-size:19px;
+  }
+  .exp-card h3{font-size:16.5px;margin:0 0 8px;}
+  .exp-card p{font-size:14px;color:var(--ink-soft);line-height:1.55;margin:0;}
+
+  /* EDUCATION + CERT */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .edu-item{
+    display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-year{
+    font-family:'Fraunces',serif;font-weight:600;color:var(--clay);font-size:14px;
+    min-width:118px;flex-shrink:0;
+  }
+  .edu-item h4{margin:0 0 4px;font-size:16px;font-family:'Fraunces',serif;color:var(--plum-deep);font-weight:600;}
+  .edu-item p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+
+  .cert-card{
+    background:linear-gradient(145deg, var(--plum-deep), #2c0e1e);
+    border-radius:18px;padding:30px 28px;color:var(--ivory);
+    position:relative;overflow:hidden;
+  }
+  .cert-card::after{
+    content:"";position:absolute;top:-40px;right:-40px;width:160px;height:160px;
+    border-radius:50%;background:radial-gradient(circle, rgba(199,154,62,0.35), transparent 70%);
+  }
+  .cert-card .cert-eyebrow{
+    font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:14px;display:block;
+  }
+  .cert-list{list-style:none;margin:0;padding:0;position:relative;}
+  .cert-list li{
+    display:flex;gap:14px;padding:15px 0;border-bottom:1px solid rgba(251,244,236,0.14);
+  }
+  .cert-list li:last-child{border-bottom:none;}
+  .cert-list .cert-mark{
+    width:30px;height:30px;border-radius:9px;background:rgba(199,154,62,0.22);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:var(--gold);
+    margin-top:2px;
+  }
+  .cert-list h4{margin:0 0 3px;font-size:15px;font-family:'Fraunces',serif;color:var(--ivory);font-weight:600;}
+  .cert-list p{margin:0;font-size:13px;color:rgba(251,244,236,0.72);line-height:1.5;}
+  .new-tag{
+    display:inline-block;background:var(--gold);color:var(--plum-deep);font-size:9.5px;font-weight:700;
+    padding:2px 7px;border-radius:100px;margin-left:8px;letter-spacing:.05em;vertical-align:middle;
+  }
+
+  /* RECOGNITION */
+  .recog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .recog-card{
+    border:1px solid var(--line);border-radius:16px;padding:26px 22px;background:var(--white);
+    text-align:left;
+  }
+  .recog-card .glyph{font-size:22px;margin-bottom:12px;}
+  .recog-card h3{font-size:15.5px;margin:0 0 6px;}
+  .recog-card p{font-size:13.5px;color:var(--ink-soft);margin:0;line-height:1.5;}
+
+  /* LANGUAGES */
+  .lang-wrap{display:flex;flex-wrap:wrap;gap:14px;}
+  .lang-pill{
+    background:var(--white);border:1px solid var(--line);border-radius:100px;
+    padding:11px 20px;font-size:14px;font-weight:600;color:var(--plum-deep);
+    display:flex;align-items:center;gap:10px;
+  }
+  .lang-pill small{font-weight:500;color:var(--ink-soft);font-size:12px;}
+
+  /* CONTACT */
+  .contact-section{
+    background:var(--plum-deep);color:var(--ivory);border-radius:28px;
+    margin:0 32px;padding:64px 48px;position:relative;overflow:hidden;
+  }
+  .contact-section::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(500px 300px at 90% 0%, rgba(199,154,62,0.25), transparent 60%);
+  }
+  .contact-inner{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;}
+  .contact-section h2{color:var(--ivory);font-size:clamp(26px,3vw,34px);margin:0 0 14px;}
+  .contact-section p{color:rgba(251,244,236,0.78);font-size:15.5px;line-height:1.65;margin:0;max-width:44ch;}
+  .contact-cards{display:flex;flex-direction:column;gap:12px;}
+  .contact-card{
+    background:rgba(251,244,236,0.08);border:1px solid rgba(251,244,236,0.18);
+    border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;
+    text-decoration:none;color:var(--ivory);transition:background .2s ease;
+  }
+  .contact-card:hover{background:rgba(251,244,236,0.15);}
+  .contact-card .glyph{font-size:18px;}
+  .contact-card .label{font-size:11.5px;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+  .contact-card .value{font-size:14.5px;font-weight:600;}
+
+  footer{padding:30px 0;text-align:center;font-size:13px;color:var(--ink-soft);}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .portrait-wrap{order:-1;margin-bottom:12px;}
+    .about-grid,.two-col,.contact-inner{grid-template-columns:1fr;}
+    .expertise-grid,.recog-grid{grid-template-columns:1fr 1fr;}
+    .navlinks{display:none;}
+    .contact-section{margin:0 16px;padding:44px 26px;}
+  }
+  @media (max-width:560px){
+    .expertise-grid,.recog-grid,.stat-list{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Dr. Jyoti Bala</div>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#recognition">Recognition</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Dentist · Public Health Researcher · Medical Writer</span>
+      <h1>Careful hands, <span>curious mind.</span></h1>
+      <div class="credentials">
+        <span><b>MOH</b> D46035</span>
+        <span>·</span>
+        <span><b>DHA</b> 44993244-001</span>
+        <span>·</span>
+        <span><b>DCI Reg.</b> 17843 A</span>
+        <span>·</span>
+        <span>CPHQ · Ph.D · MDS · BDS</span>
+      </div>
+      <p class="lede">Fifteen years into a career built on precise clinical work and genuine patient trust — from root canals to research on Dubai's oral health strategy. Now exploring how AI can make dental care even better, one evidence-based step at a time.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#contact">Let's work together →</a>
+        <a class="btn-ghost" href="#experience">See my journey</a>
+      </div>
+    </div>
+    <div class="portrait-wrap">
+      <div class="ring ring-1"></div>
+      <div class="portrait-frame">
+        <img src="data:image/jpeg;base64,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" alt="Portrait of Dr. Jyoti Bala">
+      </div>
+      <div class="portrait-tag"><span class="dot"></span> Currently at Zulekha Hospital</div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">About me</span>
+        <h2 style="margin-bottom:18px;">A dentist who never stopped learning</h2>
+        <p>I'm a meticulous clinical dentist with expertise in oral examinations, restorations, root canal treatments, extractions, radiographic analysis, and patient education. What I care about most, though, is trust — being the kind of dentist who explains things clearly and makes people feel at ease in the chair.</p>
+        <p>Over 15 years, my path has moved between the clinic, the research desk, and the writer's page: treating patients in Jaipur, Sharjah, and Dubai; researching Dubai's oral health strategy for the Dubai Health Authority; and writing for medical advisory boards across the UAE. Lately, I've been adding AI fluency to that mix, learning how generative tools can support diagnostics, patient communication, and clinical writing.</p>
+      </div>
+      <div class="stat-list">
+        <div class="stat"><span class="num">15+</span><span class="label">Years in clinical dentistry</span></div>
+        <div class="stat"><span class="num">7</span><span class="label">Institutions across UAE & India</span></div>
+        <div class="stat"><span class="num">6</span><span class="label">Languages spoken</span></div>
+        <div class="stat"><span class="num">3</span><span class="label">Peer-reviewer roles</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Work history</span>
+      <h2>Fifteen years, one steady thread</h2>
+      <p>From chairside care in Jaipur to hospital dentistry and health-policy research in the UAE — every role has sharpened the same core skill: careful, evidence-based patient care.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item current">
+        <div class="tl-date">April 2025 — Present</div>
+        <div class="tl-role">General Dentist <span class="tl-badge">Current</span></div>
+        <div class="tl-place">Zulekha Hospital, Sharjah</div>
+      </div>
+      <div class="tl-item current">
+        <div class="tl-date">February 2023 — Present</div>
+        <div class="tl-role">Medical Writer (Project Basis)</div>
+        <div class="tl-place">BioQuest Solutions — medical advisory boards, expert councils & conferences across the UAE</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">November 2023 — November 2025</div>
+        <div class="tl-role">General Dentist</div>
+        <div class="tl-place">Rahif Polyclinic, Dubai</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">October 2022 — October 2023</div>
+        <div class="tl-role">General Dentist</div>
+        <div class="tl-place">Zulekha Medical Centre, Sharjah</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">October 2018 — August 2019</div>
+        <div class="tl-role">Public Health Researcher</div>
+        <div class="tl-place">Health Innovation Advisory — Dubai Oral Health Strategy, DentOral Program, Dubai Health Authority</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">November 2017 — October 2018</div>
+        <div class="tl-role">General Dentist</div>
+        <div class="tl-place">Right Medical Center, Sharjah, UAE</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">June 2009 — December 2015</div>
+        <div class="tl-role">Dentist</div>
+        <div class="tl-place">Dental Planet, Jaipur, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Clinical expertise</span>
+      <h2>Comprehensive, hands-on care</h2>
+      <p>A full range of restorative, preventive, and cosmetic dentistry — backed by fluency in EHRs, ICD/CDT coding, and international infection-control standards.</p>
+    </div>
+    <div class="expertise-grid">
+      <div class="exp-card">
+        <div class="icon">🦷</div>
+        <h3>Restorative dentistry</h3>
+        <p>Silver amalgam, GIC and composite restorations, scaling, polishing and root planing.</p>
+      </div>
+      <div class="exp-card">
+        <div class="icon">💉</div>
+        <h3>Endodontics</h3>
+        <p>Root canal treatment, pulp regenerative procedures — direct & indirect pulp capping, pulpotomy, pulpectomy, post & core treatment.</p>
+      </div>
+      <div class="exp-card">
+        <div class="icon">✨</div>
+        <h3>Cosmetic dentistry</h3>
+        <p>Teeth whitening, composite & ceramic veneers, Hollywood Smile, Snap-On Smile, aligner treatment.</p>
+      </div>
+      <div class="exp-card">
+        <div class="icon">🦴</div>
+        <h3>Prosthodontics</h3>
+        <p>Removable partial dentures, crown and bridge work, full prosthetic replacement of teeth.</p>
+      </div>
+      <div class="exp-card">
+        <div class="icon">🛡️</div>
+        <h3>Preventive care</h3>
+        <p>Fluoride gel and varnish application, Silver Diamine Fluoride, and pit & fissure sealants for hundreds of patients.</p>
+      </div>
+      <div class="exp-card">
+        <div class="icon">📋</div>
+        <h3>Systems & safety</h3>
+        <p>Electronic health records, ICD & CDT coding, and international infection-control and patient-safety protocols.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Education & continuing learning</span>
+      <h2>Grounded in research, growing with technology</h2>
+      <p>A doctoral foundation in dentistry, paired with a fresh, deliberate investment in AI skills for modern healthcare.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:6px;">Formal education</h3>
+        <div class="edu-item">
+          <div class="edu-year">2012 – 2016</div>
+          <div><h4>Ph.D., Faculty of Dentistry</h4><p>Doctoral research in dentistry</p></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">2006 – 2009</div>
+          <div><h4>MDS, Public Health Dentistry</h4><p>36-month postgraduate program</p></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">2000 – 2004</div>
+          <div><h4>BDS</h4><p>Bachelor of Dental Surgery</p></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">2021</div>
+          <div><h4>CPHQ</h4><p>Certified Professional in Healthcare Quality — international exam</p></div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <span class="cert-eyebrow">Latest certifications</span>
+        <ul class="cert-list">
+          <li>
+            <div class="cert-mark">🤖</div>
+            <div>
+              <h4>AI for Dentists<span class="new-tag">New</span></h4>
+              <p>Free Academy — applying artificial intelligence to modern dental practice</p>
+            </div>
+          </li>
+          <li>
+            <div class="cert-mark">⚡</div>
+            <div>
+              <h4>3-Day Generative AI Bootcamp<span class="new-tag">New</span></h4>
+              <p>Outskill (Growth School) — hands-on generative AI tools and workflows</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recognition">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Professional recognition</span>
+      <h2>Recognized by peers, trusted with review</h2>
+    </div>
+    <div class="recog-grid">
+      <div class="recog-card">
+        <div class="glyph">🏆</div>
+        <h3>Achiever's Award</h3>
+        <p>For exemplary contribution to process excellence, ANEXAS, Europe.</p>
+      </div>
+      <div class="recog-card">
+        <div class="glyph">📖</div>
+        <h3>Peer Reviewer</h3>
+        <p>Journal for Healthcare Quality, NAHQ, USA.</p>
+      </div>
+      <div class="recog-card">
+        <div class="glyph">📝</div>
+        <h3>Peer Reviewer</h3>
+        <p>Academia Letters, Academia.edu, and the Journal of Public Health Dentistry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="languages">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Languages</span>
+      <h2>Speaking my patients' language — literally</h2>
+    </div>
+    <div class="lang-wrap">
+      <div class="lang-pill">English <small>IELTS Band 8</small></div>
+      <div class="lang-pill">Hindi</div>
+      <div class="lang-pill">Urdu</div>
+      <div class="lang-pill">French <small>Intermediate</small></div>
+      <div class="lang-pill">Kannada</div>
+      <div class="lang-pill">Punjabi</div>
+      <div class="lang-pill">Arabic <small>Beginner</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-top:none;padding-top:0;">
+  <div class="contact-section">
+    <div class="contact-inner">
+      <div>
+        <span class="eyebrow" style="color:var(--gold);">Let's connect</span>
+        <h2>Open to new clinical roles and collaborations</h2>
+        <p>Whether it's a hospital position, a research partnership, or a medical-writing project — I'd love to hear from you.</p>
+      </div>
+      <div class="contact-cards">
+        <a class="contact-card" href="mailto:drjyotsdent@gmail.com">
+          <span class="glyph">✉️</span>
+          <div><div class="label">Email</div><div class="value">drjyotsdent@gmail.com</div></div>
+        </a>
+        <a class="contact-card" href="tel:+971504525456">
+          <span class="glyph">📞</span>
+          <div><div class="label">Phone</div><div class="value">+971 50 452 5456</div></div>
+        </a>
+        <div class="contact-card" style="cursor:default;">
+          <span class="glyph">📍</span>
+          <div><div class="label">Location</div><div class="value">Victory Heights, Sports City, Dubai</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Dr. Jyoti Bala — Dentist, Researcher & Medical Writer.</div>
+</footer>
+
+</body>
+</html>
